@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a7ea4" />
+    <title>Spese Famiglia PWA</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Spese Famiglia</h1>
+      <p>Versione PWA offline-first</p>
+      <button id="installBtn" hidden>Installa app</button>
+    </header>
+
+    <main>
+      <section id="loginSection" class="card">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>
+            Nome utente
+            <input type="text" id="username" autocomplete="username" required />
+          </label>
+          <button type="submit">Entra</button>
+        </form>
+      </section>
+
+      <section id="appSection" hidden>
+        <section class="card" id="sessionCard">
+          <p>
+            Connesso come <strong id="currentUser"></strong>
+          </p>
+          <button id="logoutBtn" type="button">Logout</button>
+        </section>
+
+        <section class="card">
+          <h2>Totale spese per utente (visibile a tutti)</h2>
+          <ul id="globalTotalsList" aria-live="polite"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Aggiungi spesa</h2>
+          <form id="expenseForm">
+            <label>
+              Descrizione
+              <input type="text" id="description" required />
+            </label>
+            <label>
+              Importo (€)
+              <input type="number" id="amount" min="0.01" step="0.01" required />
+            </label>
+            <label>
+              Categoria
+              <select id="category" required>
+                <option value="Spesa">Spesa</option>
+                <option value="Casa">Casa</option>
+                <option value="Bimbi">Bimbi</option>
+                <option value="Trasporti">Trasporti</option>
+                <option value="Altro">Altro</option>
+              </select>
+            </label>
+            <button type="submit">Salva</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Riepilogo utente corrente</h2>
+          <p><strong>Totale mese:</strong> <span id="total">0,00 €</span></p>
+          <label>
+            Filtra categoria
+            <select id="categoryFilter">
+              <option value="Tutte">Tutte</option>
+              <option value="Spesa">Spesa</option>
+              <option value="Casa">Casa</option>
+              <option value="Bimbi">Bimbi</option>
+              <option value="Trasporti">Trasporti</option>
+              <option value="Altro">Altro</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Elenco spese utente corrente</h2>
+          <ul id="expenseList" aria-live="polite"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Spese degli altri utenti (sola lettura)</h2>
+          <ul id="otherExpenseList" aria-live="polite"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
